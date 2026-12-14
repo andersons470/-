@@ -78,7 +78,7 @@ function readConfig(env) {
     maxBlockAge: positiveInteger(env.SCARAB_KEEPER_MAX_BLOCK_AGE_SECONDS || "120", "SCARAB_KEEPER_MAX_BLOCK_AGE_SECONDS", 10, 3600),
     confirmations: positiveInteger(env.SCARAB_KEEPER_CONFIRMATIONS || "3", "SCARAB_KEEPER_CONFIRMATIONS", 1, 100),
     ...(execute ? {
-      maxDailyTxs: positiveInteger(env.SCARAB_KEEPER_MAX_DAILY_TXS, "SCARAB_KEEPER_MAX_DAILY_TXS", 1, 10000),
+      maxDailyTxs: positiveInteger(env.SCARAB_KEEPER_MAX_DAILY_TXS, "SCARAB_KEEPER_MAX_DAILY_TXS", 1, 1000000),
       maxDailyGas: amount(env.SCARAB_KEEPER_MAX_DAILY_GAS_BNB, "SCARAB_KEEPER_MAX_DAILY_GAS_BNB", 18),
       maxGasPrice: amount(env.SCARAB_KEEPER_MAX_GAS_GWEI, "SCARAB_KEEPER_MAX_GAS_GWEI", "gwei"),
       minBalance: amount(env.SCARAB_KEEPER_MIN_WALLET_BNB, "SCARAB_KEEPER_MIN_WALLET_BNB", 18, true),
